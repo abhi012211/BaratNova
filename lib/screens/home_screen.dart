@@ -505,7 +505,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final primaryColor = isDark ? Colors.white : const Color(0xFF001F54);
+        return AlertDialog(
         title: Text(
           'Select Location',
           style: GoogleFonts.outfit(
@@ -522,7 +525,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 'Enter your city',
                 style: GoogleFonts.inter(
                   fontSize: MediaQuery.of(context).size.width * 0.035,
-                  color: Colors.grey.shade600,
+                  color: isDark ? Colors.white70 : Colors.grey.shade600,
                 ),
               ),
               SizedBox(height: MediaQuery.of(context).size.width * 0.04),
@@ -530,17 +533,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 controller: cityController,
                 decoration: InputDecoration(
                   hintText: 'e.g., Delhi, Mumbai, Bangalore',
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.location_on,
-                    color: Color(0xFF001F54),
+                    color: primaryColor,
                   ),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(
-                      color: Color(0xFF001F54),
+                    borderSide: BorderSide(
+                      color: primaryColor,
                       width: 2,
                     ),
                   ),
@@ -554,11 +557,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     ref.read(locationProvider.notifier).getCurrentLocation();
                     Navigator.pop(context);
                   },
-                  icon: const Icon(Icons.my_location, color: Color(0xFF001F54)),
+                  icon: Icon(Icons.my_location, color: primaryColor),
                   label: Text(
                     'Auto-detect My Location',
                     style: GoogleFonts.inter(
-                      color: const Color(0xFF001F54),
+                      color: primaryColor,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -570,7 +573,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 style: GoogleFonts.inter(
                   fontSize: MediaQuery.of(context).size.width * 0.035,
                   fontWeight: FontWeight.w600,
-                  color: Colors.black87,
+                  color: isDark ? Colors.white : Colors.black87,
                 ),
               ),
               SizedBox(height: MediaQuery.of(context).size.width * 0.02),
@@ -629,9 +632,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ),
         ],
-      ),
-    );
-  }
+      );
+    },
+  );
+}
 
   Widget _buildCityChip(String city, BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
@@ -760,7 +764,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
-      builder: (context) => Container(
+      builder: (context) {
+        final isDark = Theme.of(context).brightness == Brightness.dark;
+        final primaryColor = isDark ? Colors.white : const Color(0xFF001F54);
+        return Container(
         height: MediaQuery.of(context).size.height * 0.85,
         decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
@@ -801,7 +808,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF001F54),
+                      backgroundColor: primaryColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                       ),
@@ -883,7 +890,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
           ],
         ),
-      ),
-    );
-  }
+      );
+    },
+  );
+}
 }

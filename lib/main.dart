@@ -157,11 +157,15 @@ class _AppInitializerState extends State<AppInitializer> {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     if (_isInitializing) {
-      return const Scaffold(
-        backgroundColor: Colors.white,
+      return Scaffold(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         body: Center(
-          child: CircularProgressIndicator(color: Color(0xFF001F54)),
+          child: CircularProgressIndicator(
+            color: isDark ? Colors.white : const Color(0xFF001F54),
+          ),
         ),
       );
     }
